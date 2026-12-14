@@ -21,7 +21,7 @@ type fastBase struct {
 	crc         *xxhash.Digest
 	tmp         [8]byte
 	blk         *blockEnc
-	lastDict *dict
+	lastDict    *dict
 	// Whether the beginning of hist currently contains this dictionary's content.
 	// This allows Reset(dict, ...) to avoid copying dict.content into history on
 	// every reset for small independent frames.
