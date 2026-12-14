@@ -120,7 +120,7 @@ func TestBoundedFourStreamCancelBeforeValidation(t *testing.T) {
 				pos := 0
 				span := make([]byte, 8)
 				found := false
-				for calls := 0; calls < 10000; calls++ {
+				for range 10000 {
 					// Earlier grammar transitions need multi-record reservations. The
 					// callback gate refuses the first real LiteralState reservation,
 					// before partition validation, without modifying parser state.

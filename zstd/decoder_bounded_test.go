@@ -123,7 +123,7 @@ func runBounded(t *testing.T, frame, expected []byte, mode BoundedOutput, dict B
 	}
 	peak = w.peak
 	totalR = w.totalR
-	for i := 0; i < 100000; i++ {
+	for range 100000 {
 		w.historyProbes = 0
 		w.quantum()
 		ok, e := d.CloseStep()
@@ -253,7 +253,7 @@ func TestBoundedPauseAndCancel(t *testing.T) {
 			}
 			d.Begin(frame, &frame, BoundedSpans, nil, BorrowedDictionary{})
 			span := make([]byte, 4096)
-			for i := 0; i < at; i++ {
+			for range at {
 				w.quantum()
 				_, done, e := d.Step(span)
 				if e != nil {
@@ -271,7 +271,7 @@ func TestBoundedPauseAndCancel(t *testing.T) {
 			if e != nil || n != 0 || (done && !alreadyDone) || d.bounded.inputOwner != owner {
 				t.Fatalf("refusal performed effects: %d %v %v", n, done, e)
 			}
-			for i := 0; i < 10000; i++ {
+			for range 10000 {
 				w.refuse = false
 				w.quantum()
 				w.r = 1
@@ -297,7 +297,7 @@ func TestBoundedPauseAndCancel(t *testing.T) {
 	w.historyLimit = 1
 	span := make([]byte, 4096)
 	found := false
-	for i := 0; i < 100000; i++ {
+	for range 100000 {
 		w.historyProbes = 0
 		w.quantum()
 		_, done, e := d.Step(span)

@@ -90,6 +90,7 @@ func WithEncoderCRC(b bool) EOption {
 //     treeless dictionary table, unlocking 4X ASM decoding on small frames.
 //   - Small sequence blocks (< 96 sequences) prefer Repeat (dictionary FSE
 //     table) or Predefined/RLE over emitting per-block FSE tables.
+//
 // Can be changed with ResetWithOptions.
 func WithDictFastDecode(b bool) EOption {
 	return func(o *encoderOptions) error {

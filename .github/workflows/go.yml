@@ -2,18 +2,24 @@ name: Go
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
 
 permissions: read-all
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         go-version: [1.25.x, 1.26.x, 1.27.x]
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+        exclude:
+          - os: macos-latest
+            go-version: 1.25.x
+          - os: macos-latest
+            go-version: 1.26.x
     env:
       CGO_ENABLED: 0
     runs-on: ${{ matrix.os }}
@@ -57,6 +63,7 @@ jobs:
 
   generate:
     strategy:
+      fail-fast: false
       matrix:
         pkg: [s2, zstd, huff0]
     runs-on: ubuntu-latest
@@ -148,7 +155,7 @@ jobs:
       run: GOOS=linux GOARCH=386 go test -short ./...
 
     - name: Build s2c
-      run: go build github.com/snissn/compress/s2/cmd/s2c && go build github.com/snissn/compress/s2/cmd/s2d&&./s2c -verify s2c &&./s2d s2c.s2&&rm ./s2c&&rm s2d&&rm s2c.s2
+      run: go build github.com/tree-db/compress/s2/cmd/s2c && go build github.com/tree-db/compress/s2/cmd/s2d&&./s2c -verify s2c &&./s2d s2c.s2&&rm ./s2c&&rm s2d&&rm s2c.s2
 
     - name: goreleaser deprecation
       run: curl -sfL https://goreleaser.com/static/run | VERSION=v2.18.2 bash -s -- check
@@ -172,6 +179,7 @@ jobs:
     env:
       CGO_ENABLED: 0
     strategy:
+      fail-fast: false
       matrix:
         os: [ ubuntu-latest, ubuntu-24.04-arm ]
         tags: [ '', 'noasm,nounsafe' ]
@@ -230,6 +238,7 @@ jobs:
       ASAN_OPTIONS: detect_leaks=0
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ ubuntu-latest, ubuntu-24.04-arm ]
         test: [ FuzzDecodeAll, FuzzDecAllNoBMI2 ]

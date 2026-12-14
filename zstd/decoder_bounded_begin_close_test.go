@@ -33,7 +33,7 @@ func TestBoundedBeginStreamRejectsPausedClose(t *testing.T) {
 				}
 				w.observed = d.bounded
 				var done bool
-				for calls := 0; calls < 1000; calls++ {
+				for range 1000 {
 					w.quantum()
 					done, err = d.CloseStep()
 					if err != nil || done {
@@ -63,7 +63,7 @@ func TestBoundedBeginStreamRejectsPausedClose(t *testing.T) {
 					t.Fatal("Begin while closing", ok, err)
 				}
 				w.pause = false
-				for calls := 0; calls < 1000; calls++ {
+				for range 1000 {
 					w.quantum()
 					done, err = d.CloseStep()
 					if err != nil {

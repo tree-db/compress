@@ -121,7 +121,7 @@ func TestBoundedActualGomapProducerFrames(t *testing.T) {
 					if mode == BoundedRaw {
 						baseline += rawCharge
 					}
-					for turn := 0; turn < 10000; turn++ {
+					for turn := range 10000 {
 						w.quantum()
 						done, e := d.CloseStep()
 						if e != nil {

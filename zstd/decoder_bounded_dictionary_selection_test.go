@@ -111,7 +111,7 @@ func TestBoundedEmptyDictionaryColdRefusal(t *testing.T) {
 					defer closeBoundedForTest(t, &d, w)
 					raw := bytes.Repeat([]byte{0xa5}, 4)
 					dict := BorrowedDictionary{ID: 73, Raw: rawDict}
-					for i := 0; i < 10000; i++ {
+					for range 10000 {
 						w.quantum()
 						if fed {
 							ok, e = d.BeginStream(&frame, mode, raw[:0], dict)
@@ -136,7 +136,7 @@ func TestBoundedEmptyDictionaryColdRefusal(t *testing.T) {
 					}
 					var got []byte
 					pos := 0
-					for call := 0; call < 10000; call++ {
+					for call := range 10000 {
 						w.quantum()
 						if _, need := d.InputRequest(); need {
 							end := min(pos+3, len(frame))

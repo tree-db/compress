@@ -65,7 +65,7 @@ func TestBoundedRawDictionaryMustMatchFrameID(t *testing.T) {
 		t.Fatal(ok, err)
 	}
 	span := make([]byte, 4096)
-	for calls := 0; calls < 10000; calls++ {
+	for range 10000 {
 		w.quantum()
 		_, done, err := d.Step(span)
 		if err != nil {

@@ -24,7 +24,7 @@ func frameReuseDecode(t *testing.T, d *Decoder, w *frameReuseTestWork, wire, raw
 	t.Helper()
 	ok := false
 	var err error
-	for i := 0; i < 100000; i++ {
+	for range 100000 {
 		w.quantum()
 		if reuse {
 			ok, err = d.ResetFrameStep(wire, &wire, BoundedRaw, raw)
@@ -41,7 +41,7 @@ func frameReuseDecode(t *testing.T, d *Decoder, w *frameReuseTestWork, wire, raw
 	if !ok {
 		t.Fatal("bind stalled")
 	}
-	for i := 0; i < 300000; i++ {
+	for range 300000 {
 		w.quantum()
 		_, done, err := d.Step(nil)
 		if err != nil {
@@ -56,7 +56,7 @@ func frameReuseDecode(t *testing.T, d *Decoder, w *frameReuseTestWork, wire, raw
 }
 func frameReuseDetach(t *testing.T, d *Decoder, w *frameReuseTestWork) {
 	t.Helper()
-	for i := 0; i < 100000; i++ {
+	for range 100000 {
 		w.quantum()
 		ok, err := d.ResetFrameStep(nil, d, BoundedRaw, nil)
 		if err != nil {
@@ -115,7 +115,7 @@ func TestBoundedResetFrameRetainsValidatedContext(t *testing.T) {
 			w.denyRetain = true
 			// The outer decoder's actual admission now refuses EVERY attempted Retain.
 			// This proves reuse, rather than success after readmitting warm backing.
-			for attempt := 0; attempt < 3; attempt++ {
+			for attempt := range 3 {
 				frameReuseDetach(t, d, w)
 				core := d.bounded
 				if core.in != nil || core.boundInput != nil || core.frameInput != nil || core.raw != nil || core.inputOwner != d || core.literals != nil || core.compressed != nil || core.seqInput != nil || core.pending != nil || core.hist.b != nil || core.hist.dict != nil {
@@ -151,7 +151,7 @@ func TestBoundedResetFrameRetainsValidatedContext(t *testing.T) {
 			}
 			// Original full reset still retires the definition and all owned buffers.
 			withoutDict := boundedFixture(t, []byte("new independent frame"), true, WithSingleSegment(true))
-			for i := 0; i < 100000; i++ {
+			for range 100000 {
 				w.quantum()
 				ok, err = d.ResetStep(withoutDict, &withoutDict, BoundedRaw, make([]byte, 0, 64), BorrowedDictionary{})
 				if err != nil {
@@ -167,7 +167,7 @@ func TestBoundedResetFrameRetainsValidatedContext(t *testing.T) {
 			if w.retained >= retained {
 				t.Fatal("full reset did not retire actual warm backing")
 			}
-			for i := 0; i < 100000; i++ {
+			for range 100000 {
 				w.quantum()
 				_, done, err := d.Step(nil)
 				if err != nil {
@@ -256,7 +256,7 @@ func TestBoundedResetFrameCleanupPromotion(t *testing.T) {
 			if err != nil || len(got) == 0 {
 				t.Fatal(err)
 			}
-			for i := 0; i < 10000; i++ {
+			for range 10000 {
 				w.quantum()
 				ok, err = d.ResetFrameStep(nil, d, BoundedRaw, nil)
 				if err != nil || ok {
@@ -270,7 +270,7 @@ func TestBoundedResetFrameCleanupPromotion(t *testing.T) {
 				t.Fatal("reuse did not reach pause")
 			}
 			w.pause = false
-			for i := 0; i < 10000; i++ {
+			for range 10000 {
 				w.quantum()
 				if terminal {
 					ok, err = d.CloseStep()

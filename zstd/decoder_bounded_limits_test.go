@@ -88,7 +88,7 @@ func TestBoundedReaderLimitsOrdinaryParity(t *testing.T) {
 							t.Fatal(ok, err)
 						}
 						defer closeBoundedForTest(t, &d, w)
-						for attempt := 0; attempt < 2; attempt++ {
+						for attempt := range 2 {
 							got, err := multiFrameOutcome(t, d, w, tc.wire, tc.dict, mode, fed, attempt != 0)
 							if !errors.Is(err, oracleErr) || (err == nil && !bytes.Equal(got, oracle)) {
 								t.Fatalf("attempt%d output=%d err=%v; ordinary output=%d err=%v", attempt, len(got), err, len(oracle), oracleErr)

@@ -17,7 +17,7 @@ func buildTestDictForFastDecode(t *testing.T) ([]byte, [][]byte) {
 	var hist bytes.Buffer
 	for i := range samples {
 		var buf bytes.Buffer
-		for j := 0; j < 20; j++ {
+		for j := range 20 {
 			fmt.Fprintf(&buf, `{"id":%d,"kind":"post","user":"user_%03d","lang":"en","text":"hello world dict fast decode test payload %d"}`+"\n",
 				i*100+j, rng.Intn(50), rng.Intn(1000))
 		}
