@@ -30,7 +30,7 @@ func streamedOutcome(t *testing.T, frame []byte, chunk int) ([]byte, error) {
 	span := make([]byte, 8192)
 	pos := 0
 	var got []byte
-	for call := 0; call < 400000; call++ {
+	for range 400000 {
 		w.quantum()
 		if _, need := d.InputRequest(); need {
 			end := min(pos+chunk, len(frame))
@@ -141,7 +141,7 @@ func TestBoundedStreamRefusalResetAndCancel(t *testing.T) {
 	}
 	span := make([]byte, 8192)
 	// First Step performs the real cold table build; pause until the header needs bytes.
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		w.quantum()
 		_, _, e = d.Step(span)
 		if e != nil {
@@ -170,7 +170,7 @@ func TestBoundedStreamRefusalResetAndCancel(t *testing.T) {
 	}
 	original := d.bounded
 	tables := original.predef
-	for i := 0; i < 10000; i++ {
+	for i := range 10000 {
 		w.quantum()
 		ok, e = d.ResetStreamStep(&frame, BoundedSpans, nil, BorrowedDictionary{})
 		if e != nil {
@@ -188,7 +188,7 @@ func TestBoundedStreamRefusalResetAndCancel(t *testing.T) {
 	}
 	// Exercise cancellation after a real block span is partly filled.
 	pos := 0
-	for i := 0; i < 10000; i++ {
+	for range 10000 {
 		w.quantum()
 		if _, need := d.InputRequest(); need {
 			end := min(pos+17, len(frame))
@@ -235,7 +235,7 @@ func TestBoundedSkippableUint32Length(t *testing.T) {
 	if err != nil || !ok {
 		t.Fatal(ok, err)
 	}
-	for calls := 0; calls < 10000; calls++ {
+	for range 10000 {
 		w.quantum()
 		_, done, err := d.Step(nil)
 		if err != nil {

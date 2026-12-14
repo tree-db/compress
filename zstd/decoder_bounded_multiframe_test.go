@@ -29,7 +29,7 @@ func multiFrameOutcome(t *testing.T, d *Decoder, w *boundedTestWork, frame []byt
 	raw := make([]byte, 0, 600000)
 	var ok bool
 	var err error
-	for i := 0; i < 10000; i++ {
+	for range 10000 {
 		w.quantum()
 		switch {
 		case fed && reset:
@@ -54,7 +54,7 @@ func multiFrameOutcome(t *testing.T, d *Decoder, w *boundedTestWork, frame []byt
 	span := make([]byte, 4096)
 	var got []byte
 	pos := 0
-	for call := 0; call < 200000; call++ {
+	for range 200000 {
 		w.quantum()
 		if _, need := d.InputRequest(); need {
 			end := min(pos+17, len(frame))
@@ -174,7 +174,7 @@ func TestBoundedCancelSecondCompressedFrame(t *testing.T) {
 				span := make([]byte, 4096)
 				pos := 0
 				found := false
-				for i := 0; i < 200000; i++ {
+				for range 200000 {
 					w.quantum()
 					if _, need := d.InputRequest(); need {
 						end := min(pos+17, len(frame))

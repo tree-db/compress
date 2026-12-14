@@ -637,7 +637,7 @@ func (b *boundedDecoder) step(output []byte) (written int, done bool, err error)
 				b.hist.decoders.dict = b.dictContent
 				if !b.dictionary.Raw {
 					b.hist.huffTree = &b.dictHuff
-					for i := 0; i < 3; i++ {
+					for i := range 3 {
 						b.sequence(i).fse = &b.dictTables[i]
 					}
 					// Offsets are saved separately by the dictionary parser below.

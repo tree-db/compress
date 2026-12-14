@@ -56,7 +56,7 @@ func TestTableStateLastAliasBeforeRefund(t *testing.T) {
 		t.Fatal("begin admission")
 	}
 	state.Begin(encoded, scratch)
-	for calls := 0; calls < 10000; calls++ {
+	for calls := range 10000 {
 		w.r = 32
 		w.b = 1 << 20
 		done, _, err := state.Step(w)
@@ -80,7 +80,7 @@ func TestTableStateLastAliasBeforeRefund(t *testing.T) {
 	if done || err != nil || w.retained != before || len(scratch.prevTable) == 0 {
 		t.Fatal("refusal changed custody")
 	}
-	for calls := 0; calls < 10000; calls++ {
+	for calls := range 10000 {
 		w.r = 1
 		w.b = 1 << 20
 		done, err := state.ClearStep(w)
@@ -113,7 +113,7 @@ func TestLiteralStateFourStreamBeforeEffect(t *testing.T) {
 	p := &LiteralState{}
 	p.Begin(scratch, src, dst, true)
 	w := &tableCustodyWork{}
-	for calls := 0; calls < 8; calls++ {
+	for calls := range 8 {
 		before := *p
 		w.r = 0
 		w.b = 0

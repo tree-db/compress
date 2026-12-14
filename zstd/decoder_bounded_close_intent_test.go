@@ -30,7 +30,7 @@ func TestBoundedTerminalCloseRejectsBindings(t *testing.T) {
 						}
 						w.observed = d.bounded
 						var done bool
-						for calls := 0; calls < 1000; calls++ {
+						for range 1000 {
 							w.quantum()
 							done, err = d.CloseStep()
 							if err != nil || done {
@@ -63,7 +63,7 @@ func TestBoundedTerminalCloseRejectsBindings(t *testing.T) {
 						if d.bounded != core || !core.closing || core.closePhase != phase || core.inputOwner != owner || core.allocatedInput != allocated || len(core.inputBuffer) != inputLen || w.retained != retained || w.totalR != r || w.totalB != b {
 							t.Errorf("rejected binding changed original lifecycle/admission: phase=%d->%d closing=%v retained=%d->%d R=%d->%d B=%d->%d", phase, core.closePhase, core.closing, retained, w.retained, r, w.totalR, b, w.totalB)
 						}
-						for calls := 0; calls < 1000; calls++ {
+						for range 1000 {
 							w.quantum()
 							done, err = d.CloseStep()
 							if err != nil {
@@ -117,7 +117,7 @@ func TestBoundedClosePromotesPausedReset(t *testing.T) {
 					}
 					return d.ResetStep(nil, owner, BoundedSpans, nil, BorrowedDictionary{})
 				}
-				for calls := 0; calls < 1000; calls++ {
+				for range 1000 {
 					w.quantum()
 					ok, err = reset()
 					if err != nil || ok {
@@ -152,7 +152,7 @@ func TestBoundedClosePromotesPausedReset(t *testing.T) {
 					}
 				}
 				w.pause = false
-				for calls := 0; calls < 1000; calls++ {
+				for range 1000 {
 					w.quantum()
 					done, e := d.CloseStep()
 					if e != nil {
@@ -192,7 +192,7 @@ func TestBoundedClosingQueries(t *testing.T) {
 			t.Fatal(ok, err)
 		}
 		var done bool
-		for calls := 0; calls < 10000; calls++ {
+		for range 10000 {
 			w.quantum()
 			_, done, err = d.Step(nil)
 			if err != nil {
@@ -238,7 +238,7 @@ func TestBoundedClosingQueries(t *testing.T) {
 			t.Fatal(ok, err)
 		}
 		needed := false
-		for calls := 0; calls < 10000; calls++ {
+		for range 10000 {
 			w.quantum()
 			_, done, e := d.Step(nil)
 			if done || e != nil {

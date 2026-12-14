@@ -11,6 +11,7 @@ import (
 	"io"
 	"math"
 	rdebug "runtime/debug"
+	"slices"
 	"sync"
 
 	"github.com/tree-db/compress/zstd/internal/xxhash"
@@ -945,14 +946,14 @@ func (e *Encoder) encodeAllParts(enc encoder, src [][]byte, dst []byte) []byte {
 	// Track whether we are at the final (non-empty) block so we can mark it
 	// as the last block in the frame.
 	lastPart := -1
-	for i := len(src) - 1; i >= 0; i-- {
-		if len(src[i]) != 0 {
+	for i, s := range slices.Backward(src) {
+		if len(s) != 0 {
 			lastPart = i
 			break
 		}
 	}
 
-	for partIndex := 0; partIndex < len(src); partIndex++ {
+	for partIndex := range src {
 		part := src[partIndex]
 		for len(part) > 0 {
 			todo := part

@@ -106,7 +106,7 @@ func TestBoundedChecksumSelection(t *testing.T) {
 					if mode == BoundedSpans {
 						got = append(got, span[:n]...)
 					}
-					for call := 0; call < 1000; call++ {
+					for range 1000 {
 						w.quantum()
 						if _, need := d.InputRequest(); need {
 							n, _, err := d.FeedInput(frame[position:], true)

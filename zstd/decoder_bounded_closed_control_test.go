@@ -142,7 +142,7 @@ func closedBoundedControl(t *testing.T, state string) (*Decoder, *boundedTestWor
 			t.Fatal(ok, err)
 		}
 		// Keep actual live input/history and failure cases, then cancel via Close.
-		for i := 0; i < 500; i++ {
+		for i := range 500 {
 			w.quantum()
 			_, done, err := d.Step(make([]byte, 64))
 			if state == "failed" && err != nil {
@@ -177,7 +177,7 @@ func closedBoundedControl(t *testing.T, state string) (*Decoder, *boundedTestWor
 		t.Fatal(done, err)
 	}
 	w.refuse = false
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		w.quantum()
 		w.r = 1
 		done, err := d.CloseStep()
@@ -269,7 +269,7 @@ func TestBoundedPublicModeCrossingClose(t *testing.T) {
 				t.Fatal("rejected mode crossing performed work or changed custody")
 			}
 			w.refuse = false
-			for i := 0; i < 100; i++ {
+			for range 100 {
 				w.quantum()
 				w.r = 1
 				done, err := d.CloseStep()

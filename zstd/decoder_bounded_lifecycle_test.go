@@ -12,7 +12,7 @@ import (
 
 func closeBoundedForTest(t *testing.T, d **Decoder, w *boundedTestWork) {
 	t.Helper()
-	for i := 0; i < 100000; i++ {
+	for range 100000 {
 		w.quantum()
 		w.r = 1
 		ok, e := (*d).CloseStep()
@@ -52,7 +52,7 @@ func TestBoundedResetSameOwner(t *testing.T) {
 	decode := func() {
 		t.Helper()
 		var got []byte
-		for i := 0; i < 100000; i++ {
+		for range 100000 {
 			w.quantum()
 			n, done, e := d.Step(span)
 			if e != nil {
@@ -74,7 +74,7 @@ func TestBoundedResetSameOwner(t *testing.T) {
 	}
 	tables := core.predef
 	before := w.totalR
-	for i := 0; i < 100000; i++ {
+	for i := range 100000 {
 		w.quantum()
 		w.r = 3
 		ok, e = d.ResetStep(frame, &frame, BoundedSpans, nil, BorrowedDictionary{})
@@ -151,7 +151,7 @@ func boundedOutcome(t *testing.T, frame []byte) ([]byte, error) {
 	}
 	span := make([]byte, 8192)
 	var got []byte
-	for i := 0; i < 200000; i++ {
+	for range 200000 {
 		w.quantum()
 		n, done, e := d.Step(span)
 		got = append(got, span[:n]...)
